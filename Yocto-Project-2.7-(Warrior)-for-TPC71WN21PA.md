@@ -15,10 +15,10 @@
   * For more detail information , refer to the chapter 3 in [IMX_YOCTO_PROJECT_USERS_GUIDE](https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf).
 
 `$ sudo apt-get install gawk wget git-core diffstat \`
-         `unzip texinfo gcc-multilib build-essential chrpath \`
-         `socat cpio python python3 python3-pip python3-pexpect \`
-         `xz-utils debianutils iputils-ping python3-git \`
-         `python3-jinja2 libegl1-mesa libsdl1.2-dev pylint3 xterm`
+`         unzip texinfo gcc-multilib build-essential chrpath \`
+`         socat cpio python python3 python3-pip python3-pexpect \`
+`         xz-utils debianutils iputils-ping python3-git \`
+`         python3-jinja2 libegl1-mesa libsdl1.2-dev pylint3 xterm`
 
 ### Step 1. Clone image builder from Github
 `$ git clone https://github.com/advantechralph/yocto-local.git -b tpc71wn21pa-warrior`

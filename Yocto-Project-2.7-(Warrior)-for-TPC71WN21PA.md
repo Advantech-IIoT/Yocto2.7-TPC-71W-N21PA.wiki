@@ -15,20 +15,24 @@
   * For more detail information , refer to the chapter 3 in [IMX_YOCTO_PROJECT_USERS_GUIDE](https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf).
 
 _`$ sudo apt-get install gawk wget git-core diffstat \`_
+
 _`         unzip texinfo gcc-multilib build-essential chrpath \`_
+
 _`         socat cpio python python3 python3-pip python3-pexpect \`_
+
 _`         xz-utils debianutils iputils-ping python3-git \`_
+
 _`         python3-jinja2 libegl1-mesa libsdl1.2-dev pylint3 xterm`_
 
 
 ### Step 1. Clone image builder from Github
- > `$ git clone https://github.com/advantechralph/yocto-local.git -b tpc71wn21pa-warrior`
+`$ git clone https://github.com/advantechralph/yocto-local.git -b tpc71wn21pa-warrior`
 
-> `$ cd tpc71wn21pa-warrior`
+`$ cd tpc71wn21pa-warrior`
 
-> `$ git checkout meta/tpc71wn21pa-warrior`
+`$ git checkout meta/tpc71wn21pa-warrior`
 
-> `$ git checkout project/tpc71wn21pa-warrior`
+`$ git checkout project/tpc71wn21pa-warrior`
 
 ### Step 2. Prepare Yocto building enviroment
 `$ make yocto`
@@ -48,15 +52,15 @@ For the toolchian self-installation script, please refer to the sdk in Path info
 
 ## Path information
 
-> `$ make info`
+ `$ make info`
 
->` # fsl-image-qt5   : qt5 image`
+` # fsl-image-qt5   : qt5 image`
 
->`  # ...`
+`  # ...`
 
->` # sdk             : sdk file`
+` # sdk             : sdk file`
 
->` # ...`
+` # ...`
 
 ## Install SDK toolchain
 After use make info, you will get the sdk location. You can execute this script to install toolchain on another Ubuntu host environment.
@@ -67,11 +71,12 @@ After use make info, you will get the sdk location. You can execute this script 
 
 Follow the prompt, we install toolchian in the default location /opt/fsl-imx-x11/4.19-warrior. For using toolchian, use the command as below to setup compiling environment.
 
-> `$ . /opt/fsl-imx-x11/4.19-warrior/environment-setup-cortexa9hf-neon-poky-linux-gnueabi`
-> `Check the $CC variable.`
-> 
-> `$ echo $CC`
-> `> arm-poky-linux-gnueabi-gcc -mfpu=neon -mfloat-abi=hard -mcpu=cortex-a9 --sysroot=/opt/fsl-imx-x11/4.19-warrior/sysroots/cortexa9hf-neon-poky-linux-gnueabi`
+ `$ . /opt/fsl-imx-x11/4.19-warrior/environment-setup-cortexa9hf-neon-poky-linux-gnueabi`
+ `Check the $CC variable.`
+ 
+ `$ echo $CC`
+
+ `> arm-poky-linux-gnueabi-gcc -mfpu=neon -mfloat-abi=hard -mcpu=cortex-a9 --sysroot=/opt/fsl-imx-x11/4.19-warrior/sysroots/cortexa9hf-neon-poky-linux-gnueabi`
 
 Write a hello.c and test to compile it.
 > `#include <stdio.h>
@@ -119,13 +124,13 @@ reference manual which can be found at:
 
 (...)
 
-> $ bitbake --help
+ $ bitbake --help
 
-> ...
+ ...
 
-> $ devtool --help
+ $ devtool --help
 
-> ...
+ ...
 `
 
 ## Modify package source workflow
@@ -188,20 +193,20 @@ Create patches into this dummy meta.
 `$ devtool update-recipe -a meta-dummy linux-imx `
 
 Check the files structure of the dummy layer.
-> `tree meta-dummy/`
-> `meta-dummy/`
-> `├── conf`
-> `│   └── layer.conf`
-> `├── COPYING.MIT`
-> `├── README`
-> `├── recipes-example`
-> `│   └── example`
-> `│       └── example_0.1.bb`
-> `└── recipes-kernel`
-> `    └── linux`
-> `        ├── linux-imx`
-> `        │   └── 0001-add-dummy-file.patch`
-> `        └── linux-imx_4.19.35.bbappend`
+`  tree meta-dummy/`
+`  meta-dummy/`
+`  ├── conf`
+`  │   └── layer.conf`
+`  ├── COPYING.MIT`
+`  ├── README`
+`  ├── recipes-example`
+`  │   └── example`
+`  │       └── example_0.1.bb`
+`  └── recipes-kernel`
+`      └── linux`
+`          ├── linux-imx`
+`          │   └── 0001-add-dummy-file.patch`
+`          └── linux-imx_4.19.35.bbappend`
 
 The patch `0001-add-dummy-file.patch` is created, and you can add this patch into original location of kernel recipe.
 
@@ -214,16 +219,27 @@ ${yocto pacakge rootdir}/build/yocto/sources/meta-advantech/meta-bsp-patch/recip
 `ILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"`
 
 `SRC_URI += "file://0001-config-and-dts.patch \`
+
 `            file://0002-mcu-watchdog.patch \`
+
 `            file://0003-fec-clock.patch \`
+
 `            file://0004-rtl8211f.patch \`
+
 `            file://0005-mcu-reboot.patch \`
+
 `            file://0006-io-reset.patch \`
+
 `            file://0001-enable-pci-controller.patch \`
+
 `            file://0001-fix-mcu-reboot-unstable.patch \`
+
 `            file://0001-add-dummy-file.patch \`
+
 `            "`
+
 `LOCALVERSION = ""`
+
 
 After update recipe and patches, do not forget to make package leave workspace.
 

@@ -1,5 +1,3 @@
-# Yocto Project 2.7 (Warrior) for TPC71WN21PA | documents
-
 ## Introduction
 * Hardware: Advantech TPC71WN21PA
 * CPU: i.MX6Q / RAM: DDR3 2GB

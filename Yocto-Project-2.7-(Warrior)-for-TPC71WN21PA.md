@@ -15,13 +15,9 @@
   * For more detail information , refer to the chapter 3 in [IMX_YOCTO_PROJECT_USERS_GUIDE](https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf).
 
 `$ sudo apt-get install gawk wget git-core diffstat \`
-
 `         unzip texinfo gcc-multilib build-essential chrpath \`
-
 `         socat cpio python python3 python3-pip python3-pexpect \`
-
 `         xz-utils debianutils iputils-ping python3-git \`
-
 `         python3-jinja2 libegl1-mesa libsdl1.2-dev pylint3 xterm`
 
 
@@ -59,8 +55,10 @@ For the toolchian self-installation script, please refer to the sdk in Path info
 ## Install SDK toolchain
 After use make info, you will get the sdk location. You can execute this script to install toolchain on another Ubuntu host environment.
 
-`$ apt-get install xz-utils build-essential python python3 `
+`$ apt-get install xz-utils build-essential python python3`
+
 `$ ~/Download/fsl-imx-x11-glibc-x86_64-meta-toolchain-qt5-cortexa9hf-neon-toolchain-4.19-warrior.sh`
+
 Follow the prompt, we install toolchian in the default location /opt/fsl-imx-x11/4.19-warrior. For using toolchian, use the command as below to setup compiling environment.
 
 `$ . /opt/fsl-imx-x11/4.19-warrior/environment-setup-cortexa9hf-neon-poky-linux-gnueabi`

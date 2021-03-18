@@ -22,9 +22,12 @@ _`         python3-jinja2 libegl1-mesa libsdl1.2-dev pylint3 xterm`_
 
 
 ### Step 1. Clone image builder from Github
-> `$ git clone https://github.com/advantechralph/yocto-local.git -b tpc71wn21pa-warrior`
+ > `$ git clone https://github.com/advantechralph/yocto-local.git -b tpc71wn21pa-warrior`
+
 > `$ cd tpc71wn21pa-warrior`
+
 > `$ git checkout meta/tpc71wn21pa-warrior`
+
 > `$ git checkout project/tpc71wn21pa-warrior`
 
 ### Step 2. Prepare Yocto building enviroment
@@ -46,9 +49,13 @@ For the toolchian self-installation script, please refer to the sdk in Path info
 ## Path information
 
 > `$ make info`
+
 >` # fsl-image-qt5   : qt5 image`
+
 >`  # ...`
+
 >` # sdk             : sdk file`
+
 >` # ...`
 
 ## Install SDK toolchain
@@ -60,18 +67,18 @@ After use make info, you will get the sdk location. You can execute this script 
 
 Follow the prompt, we install toolchian in the default location /opt/fsl-imx-x11/4.19-warrior. For using toolchian, use the command as below to setup compiling environment.
 
-`$ . /opt/fsl-imx-x11/4.19-warrior/environment-setup-cortexa9hf-neon-poky-linux-gnueabi`
-`Check the $CC variable.`
-
-`$ echo $CC`
-`> arm-poky-linux-gnueabi-gcc -mfpu=neon -mfloat-abi=hard -mcpu=cortex-a9 --sysroot=/opt/fsl-imx-x11/4.19-warrior/sysroots/cortexa9hf-neon-poky-linux-gnueabi`
+> `$ . /opt/fsl-imx-x11/4.19-warrior/environment-setup-cortexa9hf-neon-poky-linux-gnueabi`
+> `Check the $CC variable.`
+> 
+> `$ echo $CC`
+> `> arm-poky-linux-gnueabi-gcc -mfpu=neon -mfloat-abi=hard -mcpu=cortex-a9 --sysroot=/opt/fsl-imx-x11/4.19-warrior/sysroots/cortexa9hf-neon-poky-linux-gnueabi`
 
 Write a hello.c and test to compile it.
-`#include <stdio.h>
-int main(int argc, char *argv[]){
-  printf("%s, %d:  hello\n", __FUNCTION__, __LINE__);
-  return 0; 
-}`
+> `#include <stdio.h>
+> int main(int argc, char *argv[]){
+>   printf("%s, %d:  hello\n", __FUNCTION__, __LINE__);
+>   return 0; 
+> }`
 
 `$ $CC -Wall -o hello hello.c`
 
@@ -112,13 +119,13 @@ reference manual which can be found at:
 
 (...)
 
-$ bitbake --help
+> $ bitbake --help
 
-...
+> ...
 
-$ devtool --help
+> $ devtool --help
 
-...
+> ...
 `
 
 ## Modify package source workflow
